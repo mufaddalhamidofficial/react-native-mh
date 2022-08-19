@@ -1,9 +1,15 @@
 import React from "react"
 import { Platform, StyleSheet, View } from "react-native"
-import Icon from "react-native-vector-icons/MaterialIcons"
+import { Icon } from "react-native-elements"
 import RNPickerSelect from "react-native-picker-select"
+import useTheme from "../hooks/useTheme"
 
-export default function PickerSelect({ size, style, color = "black", mode = "dropdown", ...props }) {
+export default function PickerSelect({ size, style, color, mode, ...props }) {
+  const {
+    theme: {
+      pickerSelectStyles: { color: defColor, icon, iconNode, defaultMode },
+    },
+  } = useTheme()
   return (
     <RNPickerSelect
       placeholder={{}}
@@ -17,10 +23,10 @@ export default function PickerSelect({ size, style, color = "black", mode = "dro
             width: Platform.OS == "android" ? 32 : 24,
           }}
         >
-          <Icon name="keyboard-arrow-down" size={size || 24} color={color} />
+          {iconNode || <Icon {...icon} size={size || icon.size || 24} color={color ?? defColor} />}
         </View>
       )}
-      pickerProps={{ ...(props?.pickerProps || {}), mode }}
+      pickerProps={{ ...(props?.pickerProps || {}), mode: mode || defaultMode }}
       useNativeAndroidPickerStyle={false}
       fixAndroidTouchableBug
       style={{
@@ -30,7 +36,7 @@ export default function PickerSelect({ size, style, color = "black", mode = "dro
           paddingVertical: 5,
           paddingLeft: 10,
           paddingRight: 30,
-          color: color,
+          color: color ?? defColor,
           ...(style?.inputAndroid || {}),
         },
         inputIOSContainer: {

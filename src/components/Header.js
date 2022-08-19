@@ -1,47 +1,87 @@
 import React from "react"
 import { TouchableOpacity, View } from "react-native"
-import { SvgXml } from "react-native-svg"
-import { useAppHook } from "../utils/utilFuncs"
 import TextFormatted from "./TextFormatted"
+import { Icon } from "react-native-elements"
+import { Shadow } from "react-native-shadow-2"
+import useAppHook from "../hooks/useAppHook"
 
-export default function Header({ onPress, title, titleColor, backgroundColor, right, left, centerTitle = true }) {
-  const { navigation, sbw, theme } = useAppHook()
+export default function Header({
+  onPress,
+  title,
+  titleColor,
+  backgroundColor,
+  trailing,
+  leading,
+  showBackButton = true,
+  centerTitle,
+  height,
+}) {
+  const {
+    sbw,
+    navigation,
+    theme: {
+      colors,
+      headerStyles: {
+        backgroundColor: defBackgroundColor,
+        foregroundColor,
+        height: defHeight,
+        paddingHorizontal,
+        backIcon,
+        backIconNode,
+        title: titleProps,
+        shadow,
+        shadowProps,
+      },
+    },
+  } = useAppHook()
   return (
-    <View
-      style={{
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
-        paddingHorizontal: 20,
-        paddingVertical: 20,
-        backgroundColor: backgroundColor || theme.colors.white,
-      }}
+    <Shadow
+      viewStyle={{ width: "100%" }}
+      startColor={shadowProps.startColor}
+      finalColor={shadowProps.finalColor}
+      distance={!shadow ? 0 : shadowProps.distance}
+      radius={!shadow ? 0 : shadowProps.radius}
+      offset={!shadow ? [0, 0] : shadowProps.offset}
+      sides={!shadow ? [] : shadowProps.sides}
     >
-      <View style={{ zIndex: 20 }}>
-        {!!left ? (
-          left
-        ) : (
-          <TouchableOpacity onPress={onPress || (() => navigation.goBack())}>
-            <SvgXml
-              xml={`<svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1792 1792" style="enable-background:new 0 0 1792 1792;" xml:space="preserve"><path d="M259.9,983.3c-23.6-23.2-35.9-55.6-33.6-88.6c-2.4-31.9,10-63,33.6-84.6l546.3-548.3c45.4-45.4,119-45.4,164.4,0s45.4,119,0,164.4L616.3,780.5h833.6c63.8-0.4,115.8,51,116.1,114.8c0,0.2,0,0.4,0,0.7c-0.4,64-52.1,115.8-116.1,116.1H616.3l354.4,353.7c45.4,45.4,45.4,119,0,164.4s-119,45.4-164.4,0l0,0L259.9,983.3z"/></svg>`}
-            />
-          </TouchableOpacity>
+      <View
+        style={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center",
+          paddingHorizontal: paddingHorizontal || 20,
+          backgroundColor: backgroundColor || defBackgroundColor,
+          height: height || defHeight,
+        }}
+      >
+        <View style={{ zIndex: 20 }}>
+          {!showBackButton || !!leading ? (
+            !!leading && leading
+          ) : (
+            <TouchableOpacity onPress={onPress || (() => navigation.goBack())}>
+              {backIconNode || <Icon {...backIcon} color={titleColor || backIcon.color || foregroundColor} />}
+            </TouchableOpacity>
+          )}
+        </View>
+        {sbw(15)}
+        <TextFormatted
+          {...titleProps}
+          style={[
+            titleProps.style,
+            { color: titleColor || foregroundColor },
+            centerTitle ?? titleProps.defaultCenter
+              ? { position: "absolute", left: 0, right: 0, textAlign: "center" }
+              : {},
+          ]}
+        >
+          {title}
+        </TextFormatted>
+
+        <View style={{ flex: 1 }} />
+        {!!trailing && (
+          <View style={{ position: "absolute", right: 0, flexDirection: "row", alignItems: "center" }}>{trailing}</View>
         )}
       </View>
-      {sbw(15)}
-      <TextFormatted
-        style={[
-          { fontSize: 16, fontWeight: "700", color: titleColor || "#000" },
-          centerTitle ? { position: "absolute", left: 0, right: 0, textAlign: "center" } : {},
-        ]}
-      >
-        {title}
-      </TextFormatted>
-
-      <View style={{ flex: 1 }} />
-      {!!right && (
-        <View style={{ position: "absolute", right: 0, flexDirection: "row", alignItems: "center" }}>{right}</View>
-      )}
-    </View>
+    </Shadow>
   )
 }

@@ -1,16 +1,7 @@
 import React from "react"
 import { CustomPickerSelectProps } from "./PickerSelect"
+import { CustomTextInputProps } from "./TextInput"
 
-interface CustomPickerInputProps extends CustomPickerSelectProps {
-  heading?: string
-  error?: string
-  setError?: (val: string) => void
-  headingStyle: TextStyle
-  leftError?: boolean
-  containerStyle?: ViewStyle
-  leftXml?: string
-  left?: React.ReactNode
-  readOnly?: boolean
-}
+interface CustomPickerInputProps extends CustomPickerSelectProps, CustomTextInputProps {}
 
 export default function PickerInput(props: CustomPickerInputProps): React.ReactNode

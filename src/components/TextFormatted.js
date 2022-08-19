@@ -1,10 +1,10 @@
 import _ from "lodash"
 import React from "react"
 import { Text } from "react-native"
-import { useAppHook } from "../utils/utilFuncs"
+import useTheme from "../hooks/useTheme"
 
-function TextFormatted({ children, style, fontFamily = "Sk-Modernist", ...props }) {
-  const { theme } = useAppHook()
+function TextFormatted({ children, style, fontFamily, ...props }) {
+  const { theme } = useTheme()
   let transformedStyle = {}
   if (Array.isArray(style)) {
     _.flattenDeep(style).map(v => (transformedStyle = { ...transformedStyle, ...(v || {}) }))
@@ -12,11 +12,13 @@ function TextFormatted({ children, style, fontFamily = "Sk-Modernist", ...props 
     transformedStyle = style || {}
   }
 
+  fontFamily ?? (fontFamily = theme.fonts.fontFamily)
+
   return (
     <Text
       {...props}
       style={[
-        { color: theme.colors.text },
+        { color: theme.colors.foreground },
         transformedStyle,
         {
           fontWeight: transformedStyle?.fontFamily || !fontFamily ? transformedStyle?.fontWeight : null,

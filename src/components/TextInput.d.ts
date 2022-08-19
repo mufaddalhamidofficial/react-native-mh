@@ -13,6 +13,9 @@ interface CustomTextInputProps extends TextInputProps {
   left?: React.ReactNode
   right?: React.ReactNode
   readOnly?: boolean
+  parentContainerStyle?: ViewStyle
+  shadowVisible?: boolean
+  disabled?: boolean
 }
 
 export default function TextInput(props: CustomTextInputProps): React.ReactNode

@@ -2,7 +2,7 @@ import React, { useState } from "react"
 import { Platform, StyleSheet, TextInput as RNTextInput, View } from "react-native"
 import { Shadow } from "react-native-shadow-2"
 import { SvgXml } from "react-native-svg"
-import { useAppHook } from "../utils/utilFuncs"
+import useTheme from "../hooks/useTheme"
 import TextFormatted from "./TextFormatted"
 
 export default function TextInput({
@@ -13,28 +13,48 @@ export default function TextInput({
   style,
   headingStyle,
   readOnly,
-  leftError = false,
+  leftError,
   renderTextInput,
-  containerStyle,
-  leftXml,
-  rightXml,
+  parentContainerStyle,
   left,
   right,
-  textInputStyle,
+  containerStyle,
   render,
-  shadowVisible = true,
+  shadowVisible,
+  disabled,
   ...props
 }) {
-  const { theme } = useAppHook()
+  const {
+    theme: {
+      colors,
+      textInputStyles: {
+        placeholderTextColor,
+        selectionColor,
+        style: defStyle,
+        changeHeadingOnFocus,
+        changeFocusBorder,
+        focusBorderWidth,
+        focusedColor,
+        headingStyle: defHeadingStyle,
+        shadow,
+        shadowProps,
+        borderRadius,
+        errorStyle,
+        containerStyle: defContainerStyle,
+        leftError: defLeftError,
+        leftErrorMarginHorizontal,
+        defaultBorderColor,
+      },
+    },
+  } = useTheme()
   const [isFocused, setIsFocused] = useState(false)
   const textInputProps = {
     editable: !readOnly,
     caretHidden: false,
-    placeholderTextColor: "#00000061",
-    borderRadius: 10,
-    selectionColor: theme.colors.primary,
+    placeholderTextColor: placeholderTextColor,
+    selectionColor: selectionColor,
     ...props,
-    style: [{ paddingVertical: 0, paddingHorizontal: 10, fontFamily: "Sk-Modernist-Regular", color: "#000" }, style],
+    style: [defStyle, style],
     onChangeText: txt => {
       onChangeText?.(txt)
       setError?.(null)
@@ -49,66 +69,59 @@ export default function TextInput({
     },
   }
   return (
-    <View style={[{}, containerStyle]}>
+    <View style={[{ opacity: disabled ? 0.5 : 1 }, parentContainerStyle]}>
       {!!heading && (
-        <TextFormatted style={[{ color: theme.colors.text, fontSize: 15, paddingBottom: 12 }, headingStyle]}>
+        <TextFormatted
+          style={[
+            defHeadingStyle,
+            {
+              color: isFocused && changeHeadingOnFocus ? focusedColor : defHeadingStyle?.color,
+            },
+            headingStyle,
+          ]}
+        >
           {heading}
         </TextFormatted>
       )}
       <Shadow
-        viewStyle={{ backgroundColor: "#fff", borderRadius: 5 }}
-        radius={shadowVisible ? 5 : 1}
-        distance={shadowVisible ? 4 : 0}
-        offset={[0, shadowVisible ? 2 : 0]}
-        startColor={shadowVisible ? "#0000000D" : "#0000"}
-        finalColor={shadowVisible ? "#00000000" : "#0000"}
+        viewStyle={{ backgroundColor: "#fff", borderRadius: borderRadius }}
+        radius={(shadowVisible || shadow) && !disabled ? borderRadius : 1}
+        distance={(shadowVisible || shadow) && !disabled ? shadowProps.distance : 0}
+        offset={(shadowVisible || shadow) && !disabled ? shadowProps.offset : [0, 0]}
+        startColor={(shadowVisible || shadow) && !disabled ? shadowProps.startColor : "#0000"}
+        finalColor={(shadowVisible || shadow) && !disabled ? shadowProps.finalColor : "#0000"}
       >
         {render ? (
           render(textInputProps, isFocused)
         ) : (
           <View
             style={[
-              styles.textInput,
+              defContainerStyle,
               {
-                borderWidth: 1,
-                borderColor: error ? theme.colors.error : isFocused ? theme.colors.primary : "transparent",
+                borderWidth: focusBorderWidth,
+                borderColor: error ? colors.error : isFocused && changeFocusBorder ? focusedColor : defaultBorderColor,
               },
-              textInputStyle,
+              containerStyle,
             ]}
           >
-            {!!leftXml && <SvgXml xml={leftXml} />}
             {!!left && left}
             <View style={{ flex: 1 }}>
               {renderTextInput ? renderTextInput(textInputProps) : <RNTextInput {...textInputProps} />}
             </View>
             {!!right && right}
-            {!!rightXml && <SvgXml xml={rightXml} />}
           </View>
         )}
       </Shadow>
       {!!error && typeof error === "string" && (
-        <TextFormatted style={[styles.error, { marginHorizontal: leftError ? 0 : 10, color: theme.colors.error }]}>
+        <TextFormatted
+          style={[
+            errorStyle,
+            { marginHorizontal: leftError ?? defLeftError ? 0 : leftErrorMarginHorizontal, color: colors.error },
+          ]}
+        >
           {error}
         </TextFormatted>
       )}
     </View>
   )
 }
-
-const styles = StyleSheet.create({
-  textInput: {
-    paddingHorizontal: 15,
-    paddingVertical: 15,
-    borderRadius: 5,
-    height: Platform.OS == "ios" ? 50 : null,
-    alignItems: "center",
-    backgroundColor: "#fff",
-    flexDirection: "row",
-    width: "100%",
-  },
-  error: {
-    marginTop: 2,
-    fontSize: 12,
-    fontWeight: "700",
-  },
-})

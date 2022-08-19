@@ -5,9 +5,12 @@ interface HeaderProps {
   onPress?: () => void
   title?: String
   backgroundColor?: ColorValue
-  right?: React.ReactNode
-  left?: React.ReactNode
   centerTitle?: Boolean
+  titleColor?: ColorValue
+  trailing?: React.ReactNode
+  leading?: React.ReactNode
+  showBackButton?: Boolean
+  height?: Number
 }
 
 export default function Header(props: HeaderProps): React.ReactNode
