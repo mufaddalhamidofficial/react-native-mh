@@ -1,4 +1,5 @@
 import { DefaultTheme as RNPDefaultTheme } from "react-native-paper"
+const defaultPrimaryColor = "#00f"
 
 const DefaultTheme = {
   colors: {

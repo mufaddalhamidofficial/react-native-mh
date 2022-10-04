@@ -3,8 +3,6 @@ import { DefaultTheme as RNPDefaultTheme } from "react-native-paper"
 import color from "color"
 import MyDefaultTheme from "./DefaultTheme"
 
-const defaultPrimaryColor = "#00f"
-
 export const DefaultTheme = MyDefaultTheme
 
 export const createTheme = data => {
