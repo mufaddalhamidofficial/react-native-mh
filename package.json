@@ -6,6 +6,11 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "publisher": "Mufaddal Hamid",
+  "homepage": "https://github.com/mufaddalhamidofficial/react-native-mh",
+  "repository": {
+    "url": "https://github.com/mufaddalhamidofficial/react-native-mh"
+  },
   "author": "Mufaddal Hamid",
   "license": "ISC",
   "peerDependencies": {
