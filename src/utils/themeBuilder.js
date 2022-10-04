@@ -17,7 +17,7 @@ export const createTheme = data => {
     disabled: DefaultTheme.colors.disabled,
     placeholder: DefaultTheme.colors.placeholder,
     backdrop: DefaultTheme.colors.backdrop,
-    // ...(data?.colors || {}),
+    ...(data?.colors || {}),
   }
   const changedData = {
     colors: colors,
