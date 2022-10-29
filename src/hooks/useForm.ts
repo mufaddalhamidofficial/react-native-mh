@@ -83,7 +83,7 @@ const reducer = (data: { [key: Key]: DataItem }) => (state: ReducerState, action
             )
           : null,
       }))
-      action.callback?.(state.reduce((a, b) => a && !b.error, true))
+      action.callback?.(newState.reduce((a, b) => a && !b.error, true))
       return newState
     case ActionTypes.REPLACE_DATA:
       return Object.entries(action.payload as { [key: Key]: DataItem }).map(([k, e]) => ({
