@@ -11,6 +11,7 @@ interface HeaderProps {
   leading?: React.ReactNode
   showBackButton?: Boolean
   height?: Number
+  showShadow?: Boolean
 }
 
 export default function Header(props: HeaderProps): React.ReactNode

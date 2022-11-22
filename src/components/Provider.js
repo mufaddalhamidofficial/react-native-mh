@@ -19,7 +19,7 @@ export default function Provider({
 
   const getStoredTheme = useCallback(async () => {
     const storedTheme = await AsyncStorage.getItem("mhTheme")
-    setTheme(storedTheme ? createTheme(JSON.parse(storedTheme)) : createTheme(defaultTheme))
+    setTheme(storedTheme && storeTheme ? createTheme(JSON.parse(storedTheme)) : createTheme(defaultTheme))
   }, [])
   useEffect(() => {
     getStoredTheme()
@@ -27,11 +27,13 @@ export default function Provider({
 
   const checkAndStoreTheme = useCallback(async () => {
     const newTheme = JSON.stringify(theme)
-    const storedTheme = await AsyncStorage.getItem("mhTheme")
-    if (!!theme && storedTheme != newTheme) {
-      AsyncStorage.setItem("mhTheme", newTheme)
+    if (storeTheme) {
+      const storedTheme = await AsyncStorage.getItem("mhTheme")
+      if (!!theme && storedTheme != newTheme) {
+        AsyncStorage.setItem("mhTheme", newTheme)
+      }
     }
-  }, [theme])
+  }, [theme, storeTheme])
 
   useEffect(() => {
     checkAndStoreTheme()

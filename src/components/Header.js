@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useMemo } from "react"
 import { TouchableOpacity, View } from "react-native"
 import TextFormatted from "./TextFormatted"
 import { Icon } from "react-native-elements"
@@ -15,6 +15,7 @@ export default function Header({
   showBackButton = true,
   centerTitle,
   height,
+  showShadow,
 }) {
   const {
     sbw,
@@ -29,11 +30,12 @@ export default function Header({
         backIcon,
         backIconNode,
         title: titleProps,
-        shadow,
+        shadow: themeShadow,
         shadowProps,
       },
     },
   } = useAppHook()
+  const shadow = useMemo(() => showShadow ?? themeShadow, [showShadow, themeShadow])
   return (
     <Shadow
       viewStyle={{ width: "100%" }}
@@ -52,6 +54,7 @@ export default function Header({
           paddingHorizontal: paddingHorizontal || 20,
           backgroundColor: backgroundColor || defBackgroundColor,
           height: height || defHeight,
+          width: "100%",
         }}
       >
         <View style={{ zIndex: 20 }}>
