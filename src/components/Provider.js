@@ -13,16 +13,17 @@ export default function Provider({
   store,
   persistor,
   persistorLoading,
+  theme: themee,
   ...props
 }) {
-  const [theme, setTheme] = useState()
+  const [theme, setTheme] = useState(themee)
 
   const getStoredTheme = useCallback(async () => {
     const storedTheme = await AsyncStorage.getItem("mhTheme")
     setTheme(storedTheme && storeTheme ? createTheme(JSON.parse(storedTheme)) : createTheme(defaultTheme))
   }, [])
   useEffect(() => {
-    getStoredTheme()
+    if (!themee) getStoredTheme()
   }, [])
 
   const checkAndStoreTheme = useCallback(async () => {
@@ -36,7 +37,7 @@ export default function Provider({
   }, [theme, storeTheme])
 
   useEffect(() => {
-    checkAndStoreTheme()
+    if (!themee) checkAndStoreTheme()
   }, [theme])
 
   return (
@@ -45,8 +46,8 @@ export default function Provider({
         <PaperProvider theme={theme}>
           <ThemeContext.Provider
             value={{
-              value: theme,
-              update: th => setTheme(val => cloneDeep(merge(cloneDeep(val), cloneDeep(th)))),
+              value: themee || theme,
+              update: themee ? null : th => setTheme(val => cloneDeep(merge(cloneDeep(val), cloneDeep(th)))),
             }}
           >
             {!!theme ? children : persistorLoading || null}

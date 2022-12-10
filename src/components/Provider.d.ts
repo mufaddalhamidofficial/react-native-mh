@@ -5,6 +5,7 @@ import { DefaultTheme } from "../utils/themeBuilder"
 interface ProviderProps {
   children: React.ReactNode
   defaultTheme: typeof DefaultTheme
+  theme: typeof DefaultTheme
   store: any
   persistor: any
   persistorLoading?: React.ReactNode
