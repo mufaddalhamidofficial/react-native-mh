@@ -7,4 +7,4 @@ interface CheckboxProps extends TouchableOpacityProps {
   inActiveColor?: ColorValue
 }
 
-export default function Checkbox(props: CheckboxProps): React.ReactNode
+export default function Checkbox(props: CheckboxProps): React.ReactElement

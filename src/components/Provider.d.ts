@@ -3,13 +3,13 @@ import { ColorValue, TouchableOpacityProps } from "react-native"
 import { DefaultTheme } from "../utils/themeBuilder"
 
 interface ProviderProps {
-  children: React.ReactNode
+  children: React.ReactElement
   defaultTheme: typeof DefaultTheme
   theme: typeof DefaultTheme
   store: any
   persistor: any
-  persistorLoading?: React.ReactNode
+  persistorLoading?: React.ReactElement
   storeTheme?: Boolean
 }
 
-export default function Provider(props: ProviderProps): React.ReactNode
+export default function Provider(props: ProviderProps): React.ReactElement

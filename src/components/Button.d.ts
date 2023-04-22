@@ -5,7 +5,7 @@ import { ShadowProps } from "react-native-shadow-2"
 
 interface ButtonProps {
   text: String
-  render?: (textStyle: TextStyle) => React.ReactNode
+  render?: (textStyle: TextStyle) => React.ReactElement
   onPress?: () => void
   loading?: Boolean
   color?: ColorValue
@@ -21,4 +21,4 @@ interface ButtonProps {
   width?: Number
 }
 
-export default function Button(props: ButtonProps): React.ReactNode
+export default function Button(props: ButtonProps): React.ReactElement

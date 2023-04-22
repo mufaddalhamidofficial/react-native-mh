@@ -6,16 +6,16 @@ interface CustomTextInputProps extends TextInputProps {
   setError?: (val: string) => void
   headingStyle: TextStyle
   leftError?: boolean
-  renderTextInput?: (props: TextInputProps) => React.ReactNode
+  renderTextInput?: (props: TextInputProps) => React.ReactElement
   containerStyle?: ViewStyle
   leftXml?: string
   rightXml?: string
-  left?: React.ReactNode
-  right?: React.ReactNode
+  left?: React.ReactElement
+  right?: React.ReactElement
   readOnly?: boolean
   parentContainerStyle?: ViewStyle
   shadowVisible?: boolean
   disabled?: boolean
 }
 
-export default function TextInput(props: CustomTextInputProps): React.ReactNode
+export default function TextInput(props: CustomTextInputProps): React.ReactElement

@@ -9,4 +9,4 @@ interface CustomPickerSelectProps extends PickerSelectProps {
   mode?: "dialog" | "dropdown"
 }
 
-export default function PickerSelect(props: CustomPickerSelectProps): React.ReactNode
+export default function PickerSelect(props: CustomPickerSelectProps): React.ReactElement

@@ -7,11 +7,11 @@ interface HeaderProps {
   backgroundColor?: ColorValue
   centerTitle?: Boolean
   titleColor?: ColorValue
-  trailing?: React.ReactNode
-  leading?: React.ReactNode
+  trailing?: React.ReactElement
+  leading?: React.ReactElement
   showBackButton?: Boolean
   height?: Number
   showShadow?: Boolean
 }
 
-export default function Header(props: HeaderProps): React.ReactNode
+export default function Header(props: HeaderProps): React.ReactElement

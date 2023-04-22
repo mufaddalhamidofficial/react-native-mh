@@ -8,4 +8,4 @@ interface StatusbarProps {
   hidden?: Boolean
 }
 
-export default function Statusbar(props: StatusbarProps): React.ReactNode
+export default function Statusbar(props: StatusbarProps): React.ReactElement
