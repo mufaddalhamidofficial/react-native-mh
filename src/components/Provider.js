@@ -9,7 +9,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage"
 export default function Provider({
   children,
   defaultTheme,
-  storeTheme = true,
+  storeTheme = !__DEV__,
   store,
   persistor,
   persistorLoading,

@@ -16,10 +16,10 @@ export default function Header({
   centerTitle,
   height,
   showShadow,
+  navigation,
 }) {
   const {
     sbw,
-    navigation,
     theme: {
       colors,
       headerStyles: {
