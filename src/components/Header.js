@@ -61,12 +61,12 @@ export default function Header({
           {!showBackButton || !!leading ? (
             !!leading && leading
           ) : (
-            <TouchableOpacity onPress={onPress || (() => navigation.goBack())}>
+            <TouchableOpacity onPress={onPress || (() => navigation.goBack())} style={{paddingRight: 15}}>
               {backIconNode || <Icon {...backIcon} color={titleColor || backIcon.color || foregroundColor} />}
             </TouchableOpacity>
           )}
         </View>
-        {sbw(15)}
+        
         <TextFormatted
           {...titleProps}
           style={[
