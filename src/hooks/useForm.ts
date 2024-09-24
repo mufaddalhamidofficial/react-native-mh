@@ -12,13 +12,15 @@ export enum ValidationTypes {
   Email,
   Regex,
   EqualTo,
+  Custom,
 }
 
 export interface ValidationItem {
   type: ValidationTypes
   length?: number
   customMessage?: string
-  value?: RegExp | string | boolean | any
+  value?: RegExp | string | boolean | Function | any
+  field?: string
 }
 
 export interface DataItem {
@@ -61,10 +63,11 @@ const reducer = (data: { [key: Key]: DataItem }) => (state: ReducerState, action
           ? {
               value: action.payload,
               error: data[v.key]?.validations
-                ? validate(data[v.key]?.validations as Array<ValidationItem>, action.payload)?.replace(
-                    "$displayName",
-                    data[v.key].displayName ?? "",
-                  )
+                ? validate(
+                    data[v.key]?.validations as Array<ValidationItem>,
+                    action.payload,
+                    state.reduce((a, b) => ({ ...a, [b.key]: b.value }), {}),
+                  )?.replace("$displayName", data[v.key].displayName ?? "")
                 : null,
               key: v.key,
             }
@@ -77,10 +80,11 @@ const reducer = (data: { [key: Key]: DataItem }) => (state: ReducerState, action
         ...v,
         value: typeof v.value == "string" ? v.value.trim() : v.value,
         error: data[v.key]?.validations
-          ? validate(data[v.key]?.validations as Array<ValidationItem>, v.value)?.replace(
-              "$displayName",
-              data[v.key].displayName ?? "",
-            )
+          ? validate(
+              data[v.key]?.validations as Array<ValidationItem>,
+              v.value,
+              state.reduce((a, b) => ({ ...a, [b.key]: b.value }), {}),
+            )?.replace("$displayName", data[v.key].displayName ?? "")
           : null,
       }))
       action.callback?.(newState.reduce((a, b) => a && !b.error, true))
@@ -153,7 +157,14 @@ export interface FieldItem {
   placeholder?: string
 }
 
-function validate(types: Array<ValidationItem>, value: string | boolean | any): string | null {
+function validate(
+  types: Array<ValidationItem>,
+  value: string | boolean | any,
+  fields: {
+    [key: string]: string | boolean | any
+    [key: number]: string | boolean | any
+  },
+): string | null {
   for (let i = 0; i < types.length; i++) {
     const type = types[i]
     switch (type.type) {
@@ -205,11 +216,15 @@ function validate(types: Array<ValidationItem>, value: string | boolean | any): 
         }
         break
       case ValidationTypes.EqualTo:
-        if (type.value != value) {
+        if (type.field ? fields[type.field] != value : type.value != value) {
           return type.customMessage || "$displayName is not equal to " + type.value
         }
         break
-
+      case ValidationTypes.Custom:
+        if (typeof type.value == "function" && !type.value(value)) {
+          return type.customMessage || null
+        }
+        break
       default:
         break
     }
