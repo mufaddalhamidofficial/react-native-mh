@@ -5,25 +5,28 @@ import { SvgXml } from "react-native-svg"
 import useTheme from "../hooks/useTheme"
 import TextFormatted from "./TextFormatted"
 
-export default function TextInput({
-  heading,
-  onChangeText,
-  error,
-  setError,
-  style,
-  headingStyle,
-  readOnly,
-  leftError,
-  renderTextInput,
-  parentContainerStyle,
-  left,
-  right,
-  containerStyle,
-  render,
-  shadowVisible,
-  disabled,
-  ...props
-}) {
+const TextInput = React.forwardRef(function TextInput(
+  {
+    heading,
+    onChangeText,
+    error,
+    setError,
+    style,
+    headingStyle,
+    readOnly,
+    leftError,
+    renderTextInput,
+    parentContainerStyle,
+    left,
+    right,
+    containerStyle,
+    render,
+    shadowVisible,
+    disabled,
+    ...props
+  },
+  ref,
+) {
   const {
     theme: {
       colors,
@@ -67,6 +70,7 @@ export default function TextInput({
       props?.onBlur?.()
       setIsFocused(false)
     },
+    ref,
   }
   return (
     <View style={[{ opacity: disabled ? 0.5 : 1 }, parentContainerStyle]}>
@@ -106,7 +110,7 @@ export default function TextInput({
           >
             {!!left && left}
             <View style={{ flex: 1 }}>
-              {renderTextInput ? renderTextInput(textInputProps) : <RNTextInput {...textInputProps} />}
+              {renderTextInput ? renderTextInput(textInputProps) : <RNTextInput ref={ref} {...textInputProps} />}
             </View>
             {!!right && right}
           </View>
@@ -124,4 +128,6 @@ export default function TextInput({
       )}
     </View>
   )
-}
+})
+
+export default TextInput

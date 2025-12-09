@@ -1,4 +1,5 @@
-import { TextInputProps, TextStyle, ViewStyle } from "react-native"
+import React from "react"
+import { TextInput as RNTextInput, TextInputProps, TextStyle, ViewStyle } from "react-native"
 
 interface CustomTextInputProps extends TextInputProps {
   heading?: string
@@ -17,5 +18,5 @@ interface CustomTextInputProps extends TextInputProps {
   shadowVisible?: boolean
   disabled?: boolean
 }
-
-export default function TextInput(props: CustomTextInputProps): React.ReactElement
+declare const TextInput: React.ForwardRefExoticComponent<CustomTextInputProps & React.RefAttributes<RNTextInput>>
+export default TextInput
