@@ -31,8 +31,7 @@ export default function PickerSelect({ size, style, color, mode, isRTL, ...props
       fixAndroidTouchableBug
       style={{
         ...(style || {}),
-        placeholder: { color: "#000", ...(style?.placeholder || {}), textAlign: "right" },
-        inputAndroidContainer: {},
+        placeholder: { color: "#000", textAlign: isRTL ? "right" : "left", ...(style?.placeholder || {}) },
         inputAndroid: {
           paddingVertical: 5,
           paddingLeft: isRTL ? 30 : 10,

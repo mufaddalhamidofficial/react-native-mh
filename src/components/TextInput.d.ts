@@ -17,6 +17,8 @@ interface CustomTextInputProps extends TextInputProps {
   parentContainerStyle?: ViewStyle
   shadowVisible?: boolean
   disabled?: boolean
+  translate?: (text: string) => string
+  isRTL?: boolean
 }
 declare const TextInput: React.ForwardRefExoticComponent<CustomTextInputProps & React.RefAttributes<RNTextInput>>
 export default TextInput

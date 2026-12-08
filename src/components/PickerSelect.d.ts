@@ -7,6 +7,7 @@ interface CustomPickerSelectProps extends PickerSelectProps {
 
   color?: ColorValue
   mode?: "dialog" | "dropdown"
+  isRTL?: boolean
 }
 
 export default function PickerSelect(props: CustomPickerSelectProps): React.ReactElement

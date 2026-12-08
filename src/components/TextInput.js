@@ -23,6 +23,8 @@ const TextInput = React.forwardRef(function TextInput(
     render,
     shadowVisible,
     disabled,
+    translate = text => text,
+    isRTL,
     ...props
   },
   ref,
@@ -57,6 +59,7 @@ const TextInput = React.forwardRef(function TextInput(
     placeholderTextColor: placeholderTextColor,
     selectionColor: selectionColor,
     ...props,
+    placeholder: props.placeholder && translate(props.placeholder),
     style: [defStyle, style],
     onChangeText: txt => {
       onChangeText?.(txt)
@@ -84,7 +87,7 @@ const TextInput = React.forwardRef(function TextInput(
             headingStyle,
           ]}
         >
-          {heading}
+          {translate(heading)}
         </TextFormatted>
       )}
       <Shadow
@@ -105,6 +108,7 @@ const TextInput = React.forwardRef(function TextInput(
                 borderWidth: focusBorderWidth,
                 borderColor: error ? colors.error : isFocused && changeFocusBorder ? focusedColor : defaultBorderColor,
               },
+              isRTL && { flexDirection: "row-reverse" },
               containerStyle,
             ]}
           >
@@ -123,7 +127,7 @@ const TextInput = React.forwardRef(function TextInput(
             { marginHorizontal: leftError ?? defLeftError ? 0 : leftErrorMarginHorizontal, color: colors.error },
           ]}
         >
-          {error}
+          {translate(error)}
         </TextFormatted>
       )}
     </View>
